@@ -1,12 +1,12 @@
 .users-table-container {
-  text-align: center;
+  text-align: left;
   margin-top: 80px;
   margin-left: 140px;
   padding: 2rem;
   color: hsl(0, 0%, 88%);
   background-color: hsl(240, 20%, 5%);
   min-height: 100vh;
-
+  
   .title {
     font-size: 1.8rem;
     font-weight: 600;
@@ -33,6 +33,7 @@
   font-size: 0.95rem;
   outline: none;
   transition: all 0.3s ease;
+  
 
   &::placeholder {
     color: hsl(0, 0%, 60%);
@@ -100,7 +101,7 @@ table.users-table {
   .posts-btn {
     background: hsl(184, 100%, 50%);
     border: none;
-    color: white;
+    color: black;
     font-weight: 500;
     font-size: 0.95rem;
     padding: 0.5rem 0.8rem;
