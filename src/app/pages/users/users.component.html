@@ -1,0 +1,33 @@
+<div class="users-container">
+  <h2>Users</h2>
+
+  <input
+    type="text"
+    class="search-bar"
+    placeholder="Search by name, username or email..."
+    [(ngModel)]="searchTerm"
+  />
+
+  <ng-container *ngIf="users$ | async as users; else loading">
+    <ul class="users-list">
+      <li
+        *ngFor="let user of filterUsers(users)"
+        class="user-card"
+        [class.highlighted]="
+          user.name.toLowerCase().includes(searchTerm.toLowerCase()) &&
+          searchTerm.trim() !== ''
+        "
+      >
+        <h3>{{ user.name }}</h3>
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Phone:</strong> {{ user.phone }}</p>
+        <p><strong>Website:</strong> {{ user.website }}</p>
+      </li>
+    </ul>
+  </ng-container>
+
+  <ng-template #loading>
+    <p class="loading">მომხმარებლები იტვირთება...</p>
+  </ng-template>
+</div>

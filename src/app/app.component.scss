@@ -1,0 +1,53 @@
+
+$color-dark-bg: #0d1117;       
+$color-deep-blue: #1c2b3e;     
+$color-neon-green: #39ff14;    
+$color-light-text: #e8eef2;
+$color-subtle-glow: rgba(57, 255, 20, 0.4);
+$color-strong-glow: rgba(57, 255, 20, 0.7);
+
+
+@mixin neon-hover {
+  background-color: rgba($color-neon-green, 0.1);
+  box-shadow: 0 0 15px $color-strong-glow, 0 0 5px $color-neon-green inset;
+  color: $color-light-text;
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  background-color: $color-dark-bg;
+  color: $color-light-text;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+a, button {
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+  &:focus {
+    outline: 2px solid $color-neon-green;
+    outline-offset: 2px;
+  }
+}
+
+.posts-btn, .users-btn {
+  padding: 10px 20px;
+  border: 1px solid $color-neon-green;
+  border-radius: 4px;
+  background-color: transparent;
+  color: $color-neon-green;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 5px $color-subtle-glow;
+}
+
+.posts-btn:hover, .users-btn:hover {
+  @include neon-hover;
+}

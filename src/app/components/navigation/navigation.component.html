@@ -1,0 +1,9 @@
+<div class="navigation-card" [class.closed]="isClosed">
+  <div class="nav-buttons">
+    <button routerLink="/users" class="users-btn" routerLinkActive="active">მომხმარებლები</button>
+    <button routerLink="/posts" class="posts-btn" routerLinkActive="active">პოსტები</button>
+    <button routerLink="/deals" class="deals-btn" routerLinkActive="active">აქციები</button>
+  </div>
+</div>
+
+<div class="nav-toggle" (click)="toggleNav()" [class.hidden]="!isClosed">☰</div>

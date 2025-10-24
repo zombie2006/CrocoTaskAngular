@@ -1,0 +1,39 @@
+<div class="user-posts-container">
+  <ng-container *ngIf="user$ | async as user; else loadingUser">
+    <h2>{{ user.name }}-ის პოსტები</h2>
+    <p class="user-info">
+      <strong>Email:</strong> {{ user.email }} |
+      <strong>Phone:</strong> {{ user.phone }} |
+      <strong>Company:</strong> {{ user.company.name }}
+    </p>
+  </ng-container>
+
+  <ng-template #loadingUser>
+    <p>იტვირთება ინფოები...</p>
+  </ng-template>
+
+  <ng-container *ngIf="posts$ | async as posts; else loadingPosts">
+    <div class="posts-list">
+      <div *ngFor="let post of posts" class="post-card">
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.body | slice:0:100 }}...</p>
+
+        <button class="details-btn" (click)="openDetails(post)">დეტალურად</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #loadingPosts>
+    <p>იტვირთება პოსტები...</p>
+  </ng-template>
+
+  <button routerLink="/" class="back-btn">⬅ უკან</button>
+
+  <div *ngIf="selectedPost" class="modal-backdrop">
+    <div class="modal">
+      <h2>{{ selectedPost.title }}</h2>
+      <p>{{ selectedPost.body }}</p>
+      <button class="close-btn" (click)="closeDetails()">დახურვა</button>
+    </div>
+  </div>
+</div>

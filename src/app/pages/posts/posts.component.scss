@@ -1,0 +1,141 @@
+.posts-container {
+  text-align: center;
+  margin-top: 80px;
+  margin-left: 140px;
+  padding: 1rem;
+  color: hsl(0, 0%, 88%);
+  background-color: hsl(240, 20%, 5%);
+
+  @media (max-width: 768px) {
+    margin-left: 0;
+    padding: 1rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.posts-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.post-card {
+  background-color: hsl(240, 33%, 10%);
+  color: hsl(0, 0%, 88%);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: left;
+  box-shadow: var(--shadow-soft, 0 4px 6px rgba(0, 0, 0, 0.3));
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 15px hsl(273, 67%, 59% / 0.4);
+  }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: hsl(0, 0%, 95%);
+  }
+
+  p {
+    font-size: 0.95rem;
+    color: hsl(0, 0%, 75%);
+  }
+}
+
+.author {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: hsl(0, 0%, 70%);
+}
+
+.details-btn {
+  margin-top: 1rem;
+  align-self: flex-start;
+  background-color: hsl(184, 100%, 50%);
+  color: hsl(240, 20%, 5%);
+  border: none;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: hsl(184, 100%, 60%);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px hsl(184, 100%, 50% / 0.4);
+  }
+}
+
+.loading {
+  opacity: 0.7;
+  font-style: italic;
+  margin-top: 2rem;
+  color: hsl(0, 0%, 70%);
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal {
+  background-color: hsl(240, 33%, 10%);
+  color: hsl(0, 0%, 88%);
+  padding: 2rem;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  text-align: left;
+
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: hsl(0, 0%, 95%);
+  }
+
+  p {
+    font-size: 1rem;
+    color: hsl(0, 0%, 80%);
+  }
+
+  .close-btn {
+    margin-top: 1.5rem;
+    background: hsl(0, 84%, 60%);
+    color: hsl(0, 0%, 100%);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: hsl(0, 84%, 50%);
+    }
+  }
+}

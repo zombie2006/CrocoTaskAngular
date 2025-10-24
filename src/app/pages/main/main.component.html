@@ -1,0 +1,50 @@
+<div class="users-table-container">
+  <h2 class="title">მთავარი</h2>
+
+  <input
+    type="text"
+    class="search-bar"
+    placeholder="Search by name..."
+    [(ngModel)]="searchTerm"
+  />
+
+  <ng-container *ngIf="users$ | async as users; else loading">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Company</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr
+          *ngFor="let user of filterUsers(users); let i = index"
+          [class.highlighted]="
+            user.name.toLowerCase().includes(searchTerm.toLowerCase()) &&
+            searchTerm.trim() !== ''
+          "
+        >
+          <td>{{ i + 1 }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.username }}</td>
+          <td><a href="mailto:{{ user.email }}">{{ user.email }}</a></td>
+          <td><a href="tel:{{ user.phone }}">{{ user.phone }}</a></td>
+          <td>{{ user.company?.name || '—' }}</td>
+          <td>
+            <button class="posts-btn" (click)="goToPosts(user.id)">პოსტები</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
+
+  <ng-template #loading>
+    <p class="loading">იტვირთება პოსტები...</p>
+  </ng-template>
+</div>

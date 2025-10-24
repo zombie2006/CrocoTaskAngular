@@ -1,0 +1,148 @@
+.deals-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+  color: #fff;
+  background: #111827;
+  border-radius: 12px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #e0e7ff;
+}
+
+.wheel-section {
+  text-align: center;
+
+  input {
+    margin-top: 1rem;
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: none;
+    font-size: 1rem;
+    width: 200px;
+  }
+
+  button {
+    display: block;
+    margin: 1rem auto;
+    padding: 0.5rem 1.5rem;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+
+    &:hover {
+      background: #2563eb;
+    }
+  }
+
+  .error {
+    color: #f87171;
+    font-weight: bold;
+  }
+
+  .wheel-wrapper {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 10px solid #1e40af;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wheel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform-origin: center;
+  transition: transform 4s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.sector {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0% 0%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  font-weight: bold;
+  color: #fff;
+  font-size: 1.1rem;
+
+  background: #4f46e5;
+  &:nth-child(even) {
+    background: #7c3aed;
+  }
+
+  span {
+    transform: rotate(-18deg);
+  }
+}
+
+    span {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      font-weight: bold;
+    }
+
+    &:nth-child(even) {
+      background: #7c3aed;
+    }
+  }
+
+
+.leaderboard-section {
+  margin-top: 3rem;
+
+  .filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+
+    button {
+      padding: 0.4rem 1rem;
+      background: #1f2937;
+      color: white;
+      border: 1px solid #3b82f6;
+      border-radius: 6px;
+      cursor: pointer;
+
+      &.active {
+        background: #3b82f6;
+        font-weight: bold;
+      }
+    }
+  }
+
+  .leaderboard-list {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+
+    li {
+      background: #1e293b;
+      margin-bottom: 0.4rem;
+      padding: 0.6rem;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+  }
+}

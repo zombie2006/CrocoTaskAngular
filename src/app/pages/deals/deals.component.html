@@ -1,0 +1,40 @@
+<div class="deals-container">
+  <section class="wheel-section">
+    <h2>ბორბალი</h2>
+
+    <div class="wheel-wrapper">
+      <div
+        class="wheel"
+        [style.transform]="spinning ? 'rotate(' + rotateDeg + 'deg)' : ''"
+      >
+        <div *ngFor="let n of [].constructor(10); let i = index" class="sector" [style.transform]="'rotate(' + (i * 36) + 'deg)'">
+          <span>{{ i + 1 }}</span>
+        </div>
+      </div>
+    </div>
+
+    <input type="number" [(ngModel)]="spinValue" placeholder="Enter number 1-10" />
+    <button (click)="spinWheel()">დაატრიალე</button>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </section>
+
+  <section class="leaderboard-section">
+    <h2>ლიდერბორდი</h2>
+
+    <div class="filter-buttons">
+      <button
+        *ngFor="let wk of weeks"
+        [class.active]="activeWeek === wk"
+        (click)="setFilter(wk)"
+      >
+        {{ wk }}
+      </button>
+    </div>
+
+    <ul class="leaderboard-list">
+      <li *ngFor="let entry of filteredLeaderboard">
+        <strong>#{{ entry.place }}</strong> - {{ entry.loginName }} (კვირა: {{ entry.week }})
+      </li>
+    </ul>
+  </section>
+</div>

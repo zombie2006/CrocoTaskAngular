@@ -1,0 +1,30 @@
+<div class="posts-container">
+  <h2>Posts</h2>
+
+  <ng-container *ngIf="posts$ | async as posts; else loading">
+    <div class="posts-list">
+      <div *ngFor="let post of posts" class="post-card">
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.body | slice: 0:100 }}...</p>
+
+        <div class="author">
+          <strong>Author:</strong> {{ post.user?.name || 'Unknown' }}
+        </div>
+
+        <button class="details-btn" (click)="openDetails(post)">დეტალურად</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #loading>
+    <p class="loading">Loading posts...</p>
+  </ng-template>
+
+  <div *ngIf="selectedPost" class="modal-backdrop">
+    <div class="modal">
+      <h2>{{ selectedPost.title }}</h2>
+      <p>{{ selectedPost.body }}</p>
+      <button class="close-btn" (click)="closeDetails()">დახურვა</button>
+    </div>
+  </div>
+</div>
